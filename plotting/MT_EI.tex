@@ -1,0 +1,23 @@
+\documentclass{standalone}
+\usepackage{tikz}
+\usepackage{graphicx}
+
+\definecolor{targetred}{rgb}{0.9000, 0.0500, 0.0500}
+
+\begin{document}
+\begin{tikzpicture}[
+    arrow style/.style={draw=targetred, line width=1.7pt, -latex, shorten >=1pt, shorten <=1pt}
+]
+    \node (main) at (0mm, 0mm) {\includegraphics[width=64mm]{Figure_Local_Bounds.pdf}};
+
+    \node (TL) at (-78mm,  45mm) {\includegraphics[width=90mm]{MT_EI_Subplot_1.pdf}};
+    \node (BL) at (-78mm, -45mm) {\includegraphics[width=90mm]{MT_EI_Subplot_4.pdf}};
+    \node (TR) at ( 78mm,  45mm) {\includegraphics[width=90mm]{MT_EI_Subplot_2.pdf}};
+    \node (BR) at ( 78mm, -45mm) {\includegraphics[width=90mm]{MT_EI_Subplot_3.pdf}};
+
+    \draw [arrow style] ([shift={(-18mm, 15mm)}]main.center) -- ([shift={( 38mm,-24mm)}]TL.center);
+    \draw [arrow style] ([shift={(-18mm,-15mm)}]main.center) -- ([shift={( 38mm, 24mm)}]BL.center);
+    \draw [arrow style] ([shift={( 18mm, 15mm)}]main.center) -- ([shift={(-38mm,-24mm)}]TR.center);
+    \draw [arrow style] ([shift={( 18mm,-15mm)}]main.center) -- ([shift={(-38mm, 24mm)}]BR.center);
+\end{tikzpicture}
+\end{document}
