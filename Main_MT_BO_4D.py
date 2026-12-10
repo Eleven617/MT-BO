@@ -12,10 +12,10 @@ import warnings
 warnings.filterwarnings("ignore")
 
 fun_name = 'Rosenbrock'
-num_vari = 4
+num_vari = 30
 num_initial = 2*num_vari
 max_evaluation = 10*num_vari
-batch_size = 4
+batch_size = 5
 obj_fun = get_problems(fun_name,num_vari)
 bounds = obj_fun.bounds
 sampler = qmc.LatinHypercube(d=num_vari)
